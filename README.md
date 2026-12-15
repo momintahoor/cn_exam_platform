@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Multi-Server Online Examination Platform
 
 A distributed, load-balanced and fault-tolerant online examination system built for a Computer Networks lab.
@@ -49,3 +50,7 @@ Student registration and login, teacher accounts, password hashing (scrypt), rol
 exam and MCQ management, autosave of every answer to MySQL, answer and timer recovery after a server failure,
 duplicate-submission protection, automatic marking, results for students and teachers,
 load balancing, active health monitoring, failed-server detection and recovery.
+=======
+# cn-exam-platform
+Multi-Server Online Examination Platform
+>>>>>>> origin/main

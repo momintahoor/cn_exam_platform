@@ -1,0 +1,40 @@
+{
+  "info": {
+    "name": "Online Exam - Authentication (Momin Tahoor)",
+    "description": "Import into Postman. Postman keeps the session cookie automatically, so run the requests in order: Register, Login, Me, Users(student=403), Logout, Me(401). Change the baseUrl variable to http://127.0.0.1:5001 to talk to one server directly.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8080" },
+    { "key": "email", "value": "ali.postman@example.com" },
+    { "key": "password", "value": "Secret@123" }
+  ],
+  "item": [
+    { "name": "1. Register student (expect 201, 409 if repeated)",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/auth/register",
+        "body": { "mode": "raw", "raw": "{\n  \"full_name\": \"Ali Postman\",\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}" } } },
+    { "name": "2. Login wrong password (expect 401)",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/auth/login",
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"wrong-password\"\n}" } } },
+    { "name": "3. Login correct (expect 200 + Set-Cookie: session)",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/auth/login",
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}" } } },
+    { "name": "4. Who am I (expect 200, watch served_by change)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/auth/me" } },
+    { "name": "5. List users as student (expect 403)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/auth/users" } },
+    { "name": "6. Logout (expect 200)",
+      "request": { "method": "POST", "url": "{{baseUrl}}/api/auth/logout" } },
+    { "name": "7. Who am I after logout (expect 401)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/auth/me" } },
+    { "name": "8. Login as teacher (expect 200, role teacher)",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/auth/login",
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"teacher@exam.com\",\n  \"password\": \"Teacher@123\"\n}" } } },
+    { "name": "9. List users as teacher (expect 200)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/auth/users" } }
+  ]
+}
